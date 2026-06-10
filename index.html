@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Arbi Cantik 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff4c2 0%, #ffe8ee 50%, #ffd6e7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 0 40px;
+      font-family: 'Nunito', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-circles {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 0;
+    }
+
+    .bg-circle { position: absolute; border-radius: 50%; opacity: 0.18; }
+
+    .lily-canvas {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 6; overflow: hidden;
+    }
+
+    .lily {
+      position: absolute;
+      opacity: 0;
+      transform-origin: bottom center;
+    }
+
+    .lily.bloom {
+      animation: lilyBloom 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes lilyBloom {
+      0%   { opacity: 0; transform: scale(0.1) rotate(-20deg) translateY(60px); }
+      40%  { opacity: 1; transform: scale(1.12) rotate(4deg) translateY(-8px); }
+      70%  { transform: scale(0.95) rotate(-2deg) translateY(2px); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    }
+
+    .lily.fall {
+      animation: lilyFall 3.5s ease-in forwards;
+    }
+
+    @keyframes lilyFall {
+      0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      20%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(400px) rotate(180deg) scale(0.5); }
+    }
+
+    .floating-petals {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 1;
+    }
+
+    .petal {
+      position: absolute; opacity: 0;
+      animation: petalFall 5s ease-in forwards;
+    }
+
+    @keyframes petalFall {
+      0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+      15%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(100vh) rotate(400deg); }
+    }
+
+    .floating-hearts-container {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 5;
+    }
+
+    .fheart {
+      position: absolute; opacity: 0;
+      animation: floatUp 4s ease-in forwards;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+      20%  { opacity: 0.9; transform: translateY(-40px) scale(1) rotate(10deg); }
+      100% { opacity: 0; transform: translateY(-60vh) scale(0.7) rotate(-15deg); }
+    }
+
+    /* ── ENVELOPE ── */
+    .envelope-wrapper {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 80px; width: 100%;
+    }
+
+    .envelope {
+      width: 300px; cursor: pointer; position: relative;
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 8px 24px rgba(255,182,193,0.45));
+    }
+
+    .envelope:hover { transform: translateY(-4px) scale(1.02); }
+
+    .envelope-body {
+      width: 300px; height: 195px;
+      background: linear-gradient(160deg, #fff9db, #fff0f5);
+      border: 1.5px solid #ffd6e7;
+      border-radius: 6px 6px 14px 14px;
+      position: relative; overflow: hidden;
+    }
+
+    .env-left {
+      position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+      border-bottom: 100px solid #ffe8b0;
+      border-right: 150px solid transparent;
+    }
+
+    .env-right {
+      position: absolute; bottom: 0; right: 0; width: 0; height: 0;
+      border-bottom: 100px solid #ffd6e0;
+      border-left: 150px solid transparent;
+    }
+
+    .envelope-flap {
+      position: absolute; top: 0; left: 0;
+      width: 300px; height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 110px solid #ffe8b0;
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+      z-index: 3;
+    }
+
+    .envelope-flap.open { transform: rotateX(180deg); }
+
+    .heart-seal {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30px; z-index: 4;
+      transition: opacity 0.35s ease;
+    }
+
+    .heart-seal.hidden { opacity: 0; }
+
+    .letter-peek {
+      position: absolute; bottom: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 260px; height: 0;
+      background: linear-gradient(160deg, #fffdf5, #fff6f9);
+      border: 1px solid #ffd6e7; border-radius: 4px;
+      transition: height 0.65s cubic-bezier(0.4,0,0.2,1), bottom 0.65s ease;
+      overflow: hidden; z-index: 2;
+    }
+
+    .letter-peek.peeking { height: 65px; bottom: 110px; }
+
+    .hint-text {
+      color: #e8829a; font-size: 12px; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-top: 22px; font-weight: 400;
+      animation: softPulse 2.2s infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ── LETTER ── */
+    .letter-full {
+      display: none; z-index: 10; width: 100%;
+      padding: 24px 20px 60px;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    .letter-full.visible { display: block; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-card {
+      background: linear-gradient(155deg, #fffef0, #fff6f9);
+      border: 1.5px solid #ffd6e7; border-radius: 20px;
+      padding: 44px 36px; max-width: 500px; margin: 0 auto;
+      box-shadow: 0 12px 40px rgba(255,182,193,0.28), 0 2px 8px rgba(255,220,100,0.18);
+      position: relative; overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #ffe066, #ffb3c6, #ff85a1, #ffd43b);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .letter-card::after {
+      content: '✿'; position: absolute; bottom: 18px; right: 22px;
+      font-size: 44px; opacity: 0.07; color: #e8829a;
+    }
+
+    .letter-to {
+      font-size: 11px; color: #e8829a; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 6px; font-weight: 500;
+    }
+
+    .letter-name {
+      font-family: 'Playfair Display', serif; font-size: 32px;
+      color: #d6517a; margin-bottom: 22px; font-style: italic;
+    }
+
+    .divider { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; }
+
+    .divider-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, #ffd6e7, transparent);
+    }
+
+    .divider-emoji { font-size: 16px; }
+
+    .letter-body { font-size: 16px; line-height: 2.05; color: #4a3040; font-weight: 400; }
+    .letter-body p { margin-bottom: 18px; }
+
+    .highlight { color: #d6517a; font-weight: 500; }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fff3a3 0%, #ffe8b0 100%);
+      padding: 1px 6px; border-radius: 4px; color: #9a7200; font-weight: 500;
+    }
+
+    .sign-off { margin-top: 32px; text-align: right; }
+
+    .sign-off-label {
+      font-size: 12px; color: #c9849a; letter-spacing: 1px;
+      display: block; margin-bottom: 5px;
+    }
+
+    .sign-name {
+      font-family: 'Playfair Display', serif; font-size: 22px;
+      color: #d6517a; font-style: italic;
+    }
+
+    .deco-top { text-align: center; font-size: 22px; margin-bottom: 16px; letter-spacing: 6px; }
+
+    .replay-btn {
+      display: block; margin: 24px auto 0;
+      background: linear-gradient(135deg, #fff4c2, #ffe8ee);
+      border: 1.5px solid #ffb3c6; color: #d6517a;
+      padding: 10px 32px; border-radius: 30px; cursor: pointer;
+      font-size: 14px; letter-spacing: 0.5px;
+      font-family: 'Nunito', sans-serif; font-weight: 500;
+      transition: all 0.2s;
+      box-shadow: 0 3px 12px rgba(255,182,193,0.2);
+    }
+
+    .replay-btn:hover {
+      background: linear-gradient(135deg, #ffe8b0, #ffd6e7);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(255,182,193,0.32);
+    }
+
+    .bottom-note {
+      text-align: center; padding: 20px; color: #e8a0b4;
+      font-size: 11px; letter-spacing: 1.5px; z-index: 2; position: relative;
+    }
+
+    @media (max-width: 480px) {
+      .letter-card { padding: 32px 22px; }
+      .letter-name { font-size: 26px; }
+      .letter-body { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circles" id="bgCircles"></div>
+  <div class="floating-petals" id="floatingPetals"></div>
+  <div class="floating-hearts-container" id="floatingHearts"></div>
+  <div class="lily-canvas" id="lilyCanvas"></div>
+
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope" onclick="openEnvelope()">
+      <div class="envelope-body">
+        <div class="envelope-flap" id="flap"></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="letter-peek" id="letterPeek"></div>
+        <div class="heart-seal" id="heartSeal">🌸</div>
+      </div>
+    </div>
+    <p class="hint-text" id="hintText">ketuk untuk membuka</p>
+  </div>
+
+  <div class="letter-full" id="letterFull">
+    <div class="letter-card">
+      <div class="deco-top">🌷 🌼 🌸</div>
+      <p class="letter-to">untuk</p>
+      <p class="letter-name">Arbi Cantik</p>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-emoji">✿</span>
+        <div class="divider-line"></div>
+      </div>
+      <div class="letter-body">
+        <p><span class="highlight">Sayang</span> aku minta maaf ya,</p>
+        <p>Maaf sudah buat kamu <span class="highlight-yellow">tidak nyaman</span> dan ngerasa dipaksa.</p>
+        <p>Tadi niatnya usil dan bercanda tapi aku sadar aku <span class="highlight">keterlaluan</span> dan bikin kamu tidak nyaman.</p>
+        <p>Aku mintaa maaf sekali ya <span class="highlight">cinta dunia</span> 🥺💛🩷</p>
+      </div>
+      <div class="sign-off">
+        <span class="sign-off-label">dari</span>
+        <span class="sign-name">Bujang ♡</span>
+      </div>
+    </div>
+    <button class="replay-btn" onclick="resetAll()">✦ tutup &amp; buka lagi</button>
+  </div>
+
+  <p class="bottom-note">made with 💛🩷 just for you</p>
+
+  <script>
+    // Background circles
+    const bgCircles = document.getElementById('bgCircles');
+    [
+      { size: 360, top: '-100px', left: '-100px', color: '#ffe066' },
+      { size: 260, top: '25%',    right: '-80px',  color: '#ffb3c6' },
+      { size: 200, bottom: '8%',  left: '8%',      color: '#ffd43b' },
+      { size: 300, bottom: '-80px', right: '-60px', color: '#ff85a1' },
+      { size: 140, top: '50%',    left: '42%',     color: '#ffe8b0' },
+    ].forEach(d => {
+      const c = document.createElement('div');
+      c.className = 'bg-circle';
+      c.style.width  = d.size + 'px';
+      c.style.height = d.size + 'px';
+      c.style.background = d.color;
+      if (d.top)    c.style.top    = d.top;
+      if (d.bottom) c.style.bottom = d.bottom;
+      if (d.left)   c.style.left   = d.left;
+      if (d.right)  c.style.right  = d.right;
+      bgCircles.appendChild(c);
+    });
+
+    // Lily SVG builder
+    function makeLilySVG(size, color1, color2, stemColor) {
+      return `<svg width="${size}" height="${size * 1.4}" viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="84" x2="30" y2="40" stroke="${stemColor}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="30" y1="68" x2="18" y2="58" stroke="${stemColor}" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="30" y1="62" x2="42" y2="52" stroke="${stemColor}" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="18" cy="55" rx="6" ry="3" fill="${color2}" transform="rotate(-30 18 55)" opacity="0.85"/>
+        <ellipse cx="42" cy="49" rx="6" ry="3" fill="${color2}" transform="rotate(30 42 49)" opacity="0.85"/>
+        <g transform="translate(30,32)">
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-14" rx="5" ry="13" fill="${color1}" opacity="0.92" transform="rotate(300)"/>
+          <circle cx="0" cy="0" r="5" fill="${color2}"/>
+          <line x1="0" y1="-5" x2="0"  y2="-18" stroke="${color2}" stroke-width="1" stroke-linecap="round"/>
+          <line x1="0" y1="-5" x2="5"  y2="-16" stroke="${color2}" stroke-width="1" stroke-linecap="round"/>
+          <line x1="0" y1="-5" x2="-5" y2="-16" stroke="${color2}" stroke-width="1" stroke-linecap="round"/>
+        </g>
+      </svg>`;
+    }
+
+    const lilyVariants = [
+      { color1: '#ffb3c6', color2: '#ff85a1', stem: '#7ab648', size: 54 },
+      { color1: '#fff0a0', color2: '#ffd43b', stem: '#6aaa38', size: 48 },
+      { color1: '#ffc8dd', color2: '#ffafcc', stem: '#7ab648', size: 60 },
+      { color1: '#fff4b2', color2: '#ffe066', stem: '#5d9e30', size: 44 },
+      { color1: '#ffa8c8', color2: '#e8829a', stem: '#7ab648', size: 52 },
+      { color1: '#ffe8a0', color2: '#ffc840', stem: '#6aaa38', size: 46 },
+      { color1: '#ffcce0', color2: '#ffaac8', stem: '#7ab648', size: 56 },
+      { color1: '#fff5b0', color2: '#ffe070', stem: '#5d9e30', size: 50 },
+    ];
+
+    const lilyPositions = [
+      { left: '2%',  bottom: '0%'  },
+      { left: '10%', bottom: '0%'  },
+      { left: '18%', bottom: '0%'  },
+      { left: '26%', bottom: '0%'  },
+      { left: '72%', bottom: '0%'  },
+      { left: '80%', bottom: '0%'  },
+      { left: '88%', bottom: '0%'  },
+      { left: '70%', bottom: '12%' },
+      { left: '5%',  bottom: '12%' },
+      { left: '85%', bottom: '18%' },
+      { left: '15%', bottom: '18%' },
+      { left: '90%', bottom: '6%'  },
+    ];
+
+    let lilyElements = [];
+
+    function bloomLilies() {
+      const canvas = document.getElementById('lilyCanvas');
+      canvas.innerHTML = '';
+      lilyElements = [];
+      lilyPositions.forEach((pos, i) => {
+        const v = lilyVariants[i % lilyVariants.length];
+        const div = document.createElement('div');
+        div.className = 'lily';
+        div.style.left   = pos.left;
+        div.style.bottom = pos.bottom;
+        div.style.position = 'absolute';
+        div.innerHTML = makeLilySVG(v.size, v.color1, v.color2, v.stem);
+        canvas.appendChild(div);
+        lilyElements.push(div);
+        setTimeout(() => div.classList.add('bloom'), 300 + i * 110);
+      });
+    }
+
+    function fadeLilies() {
+      lilyElements.forEach((div, i) => {
+        setTimeout(() => {
+          div.classList.remove('bloom');
+          div.classList.add('fall');
+        }, i * 60);
+      });
+      setTimeout(() => {
+        document.getElementById('lilyCanvas').innerHTML = '';
+        lilyElements = [];
+      }, 4500);
+    }
+
+    function spawnPetals() {
+      const container = document.getElementById('floatingPetals');
+      container.innerHTML = '';
+      const items = ['🌸','🌼','🌷','✿','💛','🩷','🌺'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left   = (5 + Math.random() * 90) + '%';
+        p.style.top    = '-10px';
+        p.style.animationDelay    = (Math.random() * 3) + 's';
+        p.style.animationDuration = (3 + Math.random() * 3) + 's';
+        p.style.fontSize = (12 + Math.random() * 12) + 'px';
+        container.appendChild(p);
+      }
+      setTimeout(() => { container.innerHTML = ''; }, 8000);
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById('floatingHearts');
+      container.innerHTML = '';
+      const items = ['💛','🩷','💗','✨','🌸','💕','🌼'];
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement('div');
+        h.className = 'fheart';
+        h.textContent = items[Math.floor(Math.random() * items.length)];
+        h.style.left   = (8 + Math.random() * 84) + '%';
+        h.style.bottom = '35%';
+        h.style.animationDelay = (Math.random() * 2.2) + 's';
+        h.style.fontSize = (11 + Math.random() * 14) + 'px';
+        container.appendChild(h);
+      }
+      setTimeout(() => { container.innerHTML = ''; }, 5000);
+    }
+
+    let opened = false;
+
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      document.getElementById('flap').classList.add('open');
+      document.getElementById('heartSeal').classList.add('hidden');
+      document.getElementById('letterPeek').classList.add('peeking');
+      document.getElementById('hintText').style.opacity = '0';
+      spawnPetals();
+      spawnHearts();
+      bloomLilies();
+      setTimeout(() => {
+        document.getElementById('envelopeWrapper').style.display = 'none';
+        document.getElementById('letterFull').classList.add('visible');
+        spawnPetals();
+        spawnHearts();
+      }, 1300);
+    }
+
+    function resetAll() {
+      opened = false;
+      fadeLilies();
+      document.getElementById('flap').classList.remove('open');
+      document.getElementById('heartSeal').classList.remove('hidden');
+      document.getElementById('letterPeek').classList.remove('peeking');
+      document.getElementById('hintText').style.opacity = '1';
+      document.getElementById('envelopeWrapper').style.display = 'flex';
+      document.getElementById('letterFull').classList.remove('visible');
+    }
+
+    spawnPetals();
+  </script>
+</body>
+</html>
